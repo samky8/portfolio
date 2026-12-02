@@ -1,6 +1,17 @@
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+document.querySelectorAll('.project').forEach((card) => {
+  card.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch') card.classList.add('is-pressed');
+  });
+
+  const release = () => card.classList.remove('is-pressed');
+  card.addEventListener('pointerup', release);
+  card.addEventListener('pointercancel', release);
+  card.addEventListener('lostpointercapture', release);
+});
+
 if (finePointer.matches && !reduceMotion.matches) {
   document.querySelectorAll('.project').forEach((card) => {
     card.addEventListener('pointermove', (event) => {
